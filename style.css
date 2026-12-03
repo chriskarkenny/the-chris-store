@@ -1281,3 +1281,24 @@ footer {
 @media(max-width:750px){.hero-editorial{display:flex;flex-direction:column;gap:0}.hero-editorial .hero-photo{margin-bottom:24px}.founder-statement{text-align:center;padding:0;max-width:100%;margin-bottom:0}.founder-label{font-size:7px}.founder-statement blockquote{font-size:20px;margin:8px 0 0}.founder-signature{width:92px;margin:0}.founder-credit{font-size:7px}.hero h1{margin-top:16px}.header-right{gap:7px}.header-right .heart{font-size:17px}.back-top{right:12px;bottom:12px;width:40px;height:40px}.product-wish{top:6px;right:6px;width:28px;height:28px;font-size:19px}.footer-wordmark{font-size:15vw}.newsletter{padding:60px 20px}}
 @media(max-width:380px){header{padding:0 8px}.header-right{gap:5px}.header-right .heart{font-size:15px}.search-toggle svg{width:14px;height:14px}}
 @media(prefers-reduced-motion:reduce){.hero-intro .founder-statement{animation:none}}
+
+/* 5.1 — balanced editorial hero and campaign image */
+.hero-editorial { display:grid; grid-template-columns:minmax(0, 460px) minmax(0, 260px); width:min(790px,100%); justify-content:center; align-items:center; gap:clamp(30px,6vw,70px); }
+.hero-editorial .hero-photo { grid-column:1; width:min(100%,460px,48svh); margin:0 0 54px; justify-self:center; }
+.hero-editorial .founder-statement { grid-column:2; justify-self:start; padding:0 0 54px; }
+.hero .shop-button { margin-top:0; }
+.hero .visually-hidden { animation:none; margin:0; }
+.hero-scroll { bottom:17px; }
+.coming-image[hidden] { display:none; }
+.coming-image { aspect-ratio:16/9; }
+@media(max-width:750px){
+ .hero { padding:26px 18px 55px; }
+ .hero-editorial { display:flex; flex-direction:column; gap:0; }
+ .hero-editorial .hero-photo { width:min(76vw,37svh,340px); margin:0 0 44px; }
+ .hero-editorial .founder-statement { text-align:center; padding:0; margin:0; }
+ .founder-statement blockquote { font-size:19px; margin:7px 0 0; }
+ .founder-signature { width:84px; }
+ .founder-credit { font-size:7px; letter-spacing:1px; }
+ .hero .shop-button { margin-top:21px; padding:15px 28px; }
+ .hero .collection { margin-bottom:16px; }
+}
