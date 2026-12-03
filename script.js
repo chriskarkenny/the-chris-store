@@ -11,8 +11,22 @@ const categories = {
   'INDUSTRIAL':['fire-extinguisher','extension-cord','excavator','chainsaw','wind-turbine','motherboard'],
   'AVIATION':['airplane','blimp'], 'MARITIME':['submarine','pirate-ship-anchor'], 'INTANGIBLES':['shadow']
 };
+// Accept the uploaded image format without changing product identifiers.
+const imageFormats = new WeakMap();
+function tryImageFormat(img) {
+  const src = img.getAttribute('src') || '';
+  if (!/^images\/chris-.+\.(?:jpe?g|png)$/i.test(src)) return;
+  const base = src.replace(/\.(?:jpe?g|png)$/i, '');
+  let state = imageFormats.get(img);
+  if (!state || state.base !== base) { state = {base, tried: new Set()}; imageFormats.set(img, state); }
+  state.tried.add(src);
+  const next = ['jpg','jpeg','png'].map(ext => base + '.' + ext).find(path => !state.tried.has(path));
+  if (next) img.src = next;
+}
+document.addEventListener('error', event => { if (event.target instanceof HTMLImageElement) tryImageFormat(event.target); }, true);
+products.forEach(el => { const img = el.querySelector('img'); if (img.complete && !img.naturalWidth) tryImageFormat(img); });
 const catalog = products.map((el,index)=>{
-  const key=el.dataset.image.split('/').pop().replace(/^chris-|\.jpg$/g,'');
+  const key=el.dataset.image.split('/').pop().replace(/^chris-|\.(?:jpe?g|png)$/gi,'');
   const category=Object.keys(categories).find(c=>categories[c].includes(key)) || 'OBJECTS';
   el.dataset.category=category; el.tabIndex=0; el.setAttribute('role','button');
   el.setAttribute('aria-label',`${el.dataset.name}, ${el.dataset.price}, view details`);
@@ -43,7 +57,7 @@ $('client-services').onclick=()=>{closeOverlay();scrollTo(document.querySelector
 applyFilters();
 const sizeButtons=[...document.querySelectorAll('.size-button')];
 function sizesFor(p){return p.type==='onesize'?['ONE SIZE']:p.key==='sneakers'?['US 7','US 8','US 9','US 10']:['S','M','L','XL'];}
-function openProduct(p){current=p;quantity=1;selected=p.type==='onesize'?'ONE SIZE':'';$('modal-product-name').textContent=p.name;$('modal-product-price').textContent=p.price;$('modal-product-image').src=p.image;$('modal-product-image').alt=p.name;$('modal-product-description').textContent=p.description;$('quantity').textContent='1';$('size-section').style.display=p.type==='onesize'?'none':'block';sizeButtons.forEach((b,i)=>{b.textContent=sizesFor(p)[i]||'';b.classList.remove('selected');b.setAttribute('aria-pressed','false');});$('product-modal').querySelector('.modal-panel').scrollTop=0;openOverlay($('product-modal'));}
+function openProduct(p){current=p;quantity=1;selected=p.type==='onesize'?'ONE SIZE':'';$('modal-product-name').textContent=p.name;$('modal-product-price').textContent=p.price;imageFormats.delete($('modal-product-image'));$('modal-product-image').src=p.image;$('modal-product-image').alt=p.name;$('modal-product-description').textContent=p.description;$('quantity').textContent='1';$('size-section').style.display=p.type==='onesize'?'none':'block';sizeButtons.forEach((b,i)=>{b.textContent=sizesFor(p)[i]||'';b.classList.remove('selected');b.setAttribute('aria-pressed','false');});$('product-modal').querySelector('.modal-panel').scrollTop=0;openOverlay($('product-modal'));}
 for(const p of catalog){p.el.onclick=()=>openProduct(p);p.el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProduct(p);}};}
 sizeButtons.forEach(b=>b.onclick=()=>{selected=b.textContent;sizeButtons.forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b));});});
 $('quantity-minus').onclick=()=>{$('quantity').textContent=quantity=Math.max(1,quantity-1);};
