@@ -121,17 +121,1788 @@ if(campaign.complete){if(campaign.naturalWidth)showCampaign();else nextCampaign(
 
 
 // Editorial review content for the parody catalog.
-const editorialReviews = {"tee": [[5, "James M.", "Fits as expected."], [4, "Rebecca W.", "The print is very clear."]], "hoodie": [[5, "Elizabeth R.", "Comfortable and warm."], [5, "Michael D.", "Good weight to the fabric."]], "cap": [[5, "Thomas B.", "Fits well."], [5, "Helen F.", "Exactly the color I wanted."]], "sweats": [[5, "Nina S.", "Very comfortable."], [4, "Samir A.", "Length was about right."]], "tote": [[5, "Daniel K.", "Holds quite a lot."], [5, "Julia C.", "The handles feel substantial."]], "mug": [[5, "Margaret L.", "A good size."], [5, "Peter H.", "I use it in the morning."]], "candle": [[5, "Alex P.", "Pleasant scent."], [4, "Olivia N.", "Looks nice on the table."]], "shower-curtain": [[5, "Rebecca W.", "Fits my shower."], [5, "Robert G.", "Looks like the photograph."]], "floor-mat": [[5, "Michael D.", "Stays where I put it."], [5, "Grace T.", "Good size for the entrance."]], "fly-swatter": [[5, "Helen F.", "As described."], [4, "David V.", "Easy to store."]], "pillow": [[5, "Samir A.", "Quite comfortable."], [5, "Anna J.", "The fabric feels nice."]], "guitar": [[5, "Julia C.", "Lovely finish."], [5, "James M.", "Looks very nice in the room."]], "umbrella": [[5, "Peter H.", "Good coverage."], [4, "Elizabeth R.", "Easy to carry."]], "fire-extinguisher": [[5, "Olivia N.", "The color is nice."], [5, "Thomas B.", "Looks as pictured."]], "mailbox": [[5, "Robert G.", "Looks good from the road."], [5, "Nina S.", "A suitable size."]], "portrait-frame": [[5, "Grace T.", "The finish is lovely."], [4, "Daniel K.", "Fits the photograph perfectly."]], "folding-chair": [[5, "David V.", "Folds up neatly."], [5, "Margaret L.", "Comfortable enough."]], "toilet-paper": [[5, "Anna J.", "Soft."], [5, "Alex P.", "No complaints."]], "signal": [[5, "James M.", "Looks impressive at night."], [4, "Rebecca W.", "Very pleased with the appearance."]], "balloons": [[5, "Elizabeth R.", "Lovely color."], [5, "Michael D.", "Looked good at the party."]], "extension-cord": [[5, "Thomas B.", "The length was right."], [5, "Helen F.", "Exactly as pictured."]], "mystery-box": [[5, "Nina S.", "Nice packaging."], [4, "Samir A.", "I was surprised."]], "airplane": [[5, "Daniel K.", "The interior is spacious."], [5, "Julia C.", "Very pleased with the finish."]], "foam-finger": [[5, "Margaret L.", "Fits my hand."], [5, "Peter H.", "Nice and lightweight."]], "waffle-iron": [[5, "Alex P.", "Looks great in the kitchen."], [4, "Olivia N.", "Nice finish."]], "bowling-pin": [[5, "Pinjamin", "Good shape."], [5, "Robert G.", "Looks nice on the shelf."]], "monumental-fountain": [[5, "Michael D.", "Fits the courtyard nicely."], [5, "Grace T.", "Lovely centerpiece."]], "excavator": [[5, "Helen F.", "The color was exactly right."], [4, "David V.", "Looks good on the property."]], "time-capsule": [[5, "Future Susan", "Nicely finished."], [5, "Anna J.", "I will update my review later."]], "chainsaw": [[5, "Julia C.", "Looks as pictured."], [5, "James M.", "The finish is good."]], "door": [[5, "Doris Door", "Opens and closes."], [4, "Elizabeth R.", "Replaced my previous door."]], "wind-turbine": [[5, "Wendy Breeze", "Looks nice from a distance."], [5, "Thomas B.", "A little taller than I expected."]], "wedding-dress": [[5, "Robert G.", "Beautiful fabric."], [5, "Nina S.", "Fit was lovely."]], "blimp": [[5, "Grace T.", "Very easy to spot."], [4, "Daniel K.", "The lettering looks good."]], "glasses": [[5, "David V.", "Comfortable fit."], [5, "Margaret L.", "Nice shape."]], "snow-globe": [[5, "Anna J.", "Lovely on the mantel."], [5, "Alex P.", "The details are very nice."]], "submarine": [[5, "Captain Dry Land", "The interior is quite quiet."], [4, "Rebecca W.", "A little larger than expected."]], "sneakers": [[5, "Elizabeth R.", "True to size."], [5, "Michael D.", "Comfortable for walking."]], "typewriter": [[5, "Thomas B.", "The keys feel nice."], [5, "Helen F.", "Looks great on my desk."]], "motherboard": [[5, "Nina S.", "Looks exactly as pictured."], [4, "Samir A.", "Neatly packaged."]], "baseball-jersey": [[5, "Daniel K.", "Good fit."], [5, "Julia C.", "The stitching looks nice."]], "pirate-ship-anchor": [[5, "Barnacle Bill", "Heavier than anticipated."], [5, "Peter H.", "Nice finish."]], "puzzle-set": [[5, "Alex P.", "Enjoyed putting it together."], [4, "Olivia N.", "The pieces fit nicely."]], "shadow": [[5, "Nobody P.", "Arrived as expected."], [5, "Robert G.", "Looks better in the afternoon."]], "bounce-house": [[5, "Michael D.", "A good size for the garden."], [5, "Grace T.", "The children liked it."]]};
+const editorialReviews = {
+  "tee": [
+    [
+      5,
+      "Xavier T.",
+      "Washed nicely."
+    ],
+    [
+      2,
+      "Jimmy",
+      "The shirt did absolutely nothing to improve my credit score."
+    ],
+    [
+      5,
+      "Oliver S.",
+      "The lettering is crisp."
+    ],
+    [
+      5,
+      "Diana E.",
+      "The neckline sits well."
+    ],
+    [
+      5,
+      "Wendy F.",
+      "Nice cotton feel."
+    ],
+    [
+      4,
+      "Rebecca W.",
+      "The print is very clear."
+    ],
+    [
+      5,
+      "James M.",
+      "Fits as expected."
+    ]
+  ],
+  "hoodie": [
+    [
+      5,
+      "Elizabeth R.",
+      "Comfortable and warm."
+    ],
+    [
+      5,
+      "Stefan W.",
+      "Exactly my usual size."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I put the hood up and people could still recognize me. Furious."
+    ],
+    [
+      5,
+      "Hannah E.",
+      "Soft on the inside."
+    ],
+    [
+      5,
+      "Priya S.",
+      "Good thickness."
+    ],
+    [
+      5,
+      "Michael D.",
+      "Good weight to the fabric."
+    ],
+    [
+      5,
+      "Wendy E.",
+      "The cuffs are comfortable."
+    ],
+    [
+      5,
+      "George E.",
+      "Nice roomy hood."
+    ]
+  ],
+  "cap": [
+    [
+      4,
+      "Priya M.",
+      "Looks good with jeans."
+    ],
+    [
+      5,
+      "Nathan P.",
+      "Very comfortable."
+    ],
+    [
+      5,
+      "Hannah L.",
+      "Nice stitching."
+    ],
+    [
+      5,
+      "Thomas B.",
+      "Fits well."
+    ],
+    [
+      5,
+      "Tessa T.",
+      "The brim is a good length."
+    ],
+    [
+      1,
+      "Jimmy",
+      "It did not make me any taller. I specifically bought a cap to reach the top shelf."
+    ],
+    [
+      5,
+      "Helen F.",
+      "Exactly the color I wanted."
+    ],
+    [
+      5,
+      "Daniel S.",
+      "Easy to adjust."
+    ]
+  ],
+  "sweats": [
+    [
+      5,
+      "Nina S.",
+      "Very comfortable."
+    ],
+    [
+      4,
+      "Bella V.",
+      "Good length."
+    ],
+    [
+      5,
+      "Vincent M.",
+      "Soft material."
+    ],
+    [
+      5,
+      "Evan G.",
+      "Nice relaxed fit."
+    ],
+    [
+      4,
+      "Samir A.",
+      "Length was about right."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I wore these to a job interview and they still asked about my qualifications."
+    ],
+    [
+      4,
+      "Freya L.",
+      "The waistband is comfortable."
+    ]
+  ],
+  "tote": [
+    [
+      5,
+      "Hannah A.",
+      "Nice strong handles."
+    ],
+    [
+      5,
+      "Daniel K.",
+      "Holds quite a lot."
+    ],
+    [
+      5,
+      "Maya H.",
+      "Good for groceries."
+    ],
+    [
+      5,
+      "Julia C.",
+      "The handles feel substantial."
+    ],
+    [
+      5,
+      "Simon K.",
+      "Folds away neatly."
+    ],
+    [
+      4,
+      "Diana F.",
+      "The print looks good."
+    ],
+    [
+      2,
+      "Jimmy",
+      "I bought this to carry my refrigerator and the handles are much too short."
+    ]
+  ],
+  "mug": [
+    [
+      5,
+      "Liam M.",
+      "Sits flat on the desk."
+    ],
+    [
+      5,
+      "Tara D.",
+      "Easy to clean."
+    ],
+    [
+      5,
+      "Peter H.",
+      "I use it in the morning."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I filled it with coffee yesterday and it was empty this morning. Unacceptable."
+    ],
+    [
+      5,
+      "Ethan R.",
+      "The handle is comfortable."
+    ],
+    [
+      4,
+      "Nora D.",
+      "Nice finish."
+    ],
+    [
+      5,
+      "Hazel A.",
+      "Good for tea."
+    ],
+    [
+      5,
+      "Margaret L.",
+      "A good size."
+    ]
+  ],
+  "candle": [
+    [
+      5,
+      "Hazel F.",
+      "Nice container."
+    ],
+    [
+      5,
+      "Liam J.",
+      "Subtle fragrance."
+    ],
+    [
+      4,
+      "Ben N.",
+      "Lovely presentation."
+    ],
+    [
+      4,
+      "Olivia N.",
+      "Looks nice on the table."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I left it next to my television and it did not improve the picture quality."
+    ],
+    [
+      5,
+      "Joanna M.",
+      "Looks good on my shelf."
+    ],
+    [
+      5,
+      "Alex P.",
+      "Pleasant scent."
+    ]
+  ],
+  "shower-curtain": [
+    [
+      5,
+      "Uma S.",
+      "Hangs nicely."
+    ],
+    [
+      5,
+      "Paula K.",
+      "Good length."
+    ],
+    [
+      5,
+      "Adrian R.",
+      "Fits the rail well."
+    ],
+    [
+      4,
+      "Xavier E.",
+      "The print is sharp."
+    ],
+    [
+      5,
+      "Rebecca W.",
+      "Fits my shower."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I hung it across my driveway and cars still came through."
+    ],
+    [
+      5,
+      "Robert G.",
+      "Looks like the photograph."
+    ]
+  ],
+  "floor-mat": [
+    [
+      5,
+      "Michael D.",
+      "Stays where I put it."
+    ],
+    [
+      2,
+      "Jimmy",
+      "I stood on it for forty minutes and it never took off."
+    ],
+    [
+      5,
+      "Stefan C.",
+      "Nice understated design."
+    ],
+    [
+      4,
+      "Tara N.",
+      "Good texture."
+    ],
+    [
+      5,
+      "Grace T.",
+      "Good size for the entrance."
+    ],
+    [
+      5,
+      "Nathan T.",
+      "Easy to shake out."
+    ],
+    [
+      5,
+      "Rachel S.",
+      "Looks neat at the door."
+    ]
+  ],
+  "fly-swatter": [
+    [
+      5,
+      "Kevin W.",
+      "Easy to hang up."
+    ],
+    [
+      5,
+      "Ethan S.",
+      "Lightweight."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I waved it at the airport and absolutely nobody offered me a flight."
+    ],
+    [
+      4,
+      "David V.",
+      "Easy to store."
+    ],
+    [
+      5,
+      "Helen F.",
+      "As described."
+    ],
+    [
+      3,
+      "Tara S.",
+      "Comfortable handle."
+    ],
+    [
+      5,
+      "Joanna D.",
+      "Good length."
+    ]
+  ],
+  "pillow": [
+    [
+      5,
+      "Ethan G.",
+      "Soft cover."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I slept on it and woke up on a Monday. Completely ruined my weekend."
+    ],
+    [
+      5,
+      "Anna J.",
+      "The fabric feels nice."
+    ],
+    [
+      3,
+      "Simon W.",
+      "Nice firmness."
+    ],
+    [
+      4,
+      "Xavier C.",
+      "Looks good on the sofa."
+    ],
+    [
+      5,
+      "Samir A.",
+      "Quite comfortable."
+    ],
+    [
+      5,
+      "Oliver F.",
+      "Good shape."
+    ]
+  ],
+  "guitar": [
+    [
+      5,
+      "Julia C.",
+      "Lovely finish."
+    ],
+    [
+      5,
+      "Fiona J.",
+      "Beautiful color."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I bought this last Thursday and I am still not in a band."
+    ],
+    [
+      5,
+      "Liam E.",
+      "Nice detailing."
+    ],
+    [
+      5,
+      "James M.",
+      "Looks very nice in the room."
+    ],
+    [
+      5,
+      "Julia G.",
+      "Good finish."
+    ],
+    [
+      5,
+      "Oliver N.",
+      "Looks great on its stand."
+    ]
+  ],
+  "umbrella": [
+    [
+      5,
+      "Peter H.",
+      "Good coverage."
+    ],
+    [
+      5,
+      "Clara S.",
+      "Good size."
+    ],
+    [
+      2,
+      "Jimmy",
+      "I opened it indoors and my ceiling was still there. Not what I expected."
+    ],
+    [
+      5,
+      "Stefan M.",
+      "The handle feels nice."
+    ],
+    [
+      5,
+      "Clara K.",
+      "Folds down neatly."
+    ],
+    [
+      4,
+      "Elizabeth R.",
+      "Easy to carry."
+    ],
+    [
+      5,
+      "Vincent J.",
+      "Nice canopy design."
+    ]
+  ],
+  "fire-extinguisher": [
+    [
+      5,
+      "Olivia N.",
+      "The color is nice."
+    ],
+    [
+      5,
+      "Rachel C.",
+      "Compact design."
+    ],
+    [
+      5,
+      "Rosa P.",
+      "Good finish."
+    ],
+    [
+      5,
+      "Thomas B.",
+      "Looks as pictured."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I placed it next to my electricity bill and the bill was not extinguished."
+    ],
+    [
+      5,
+      "Leah B.",
+      "Neat appearance."
+    ],
+    [
+      4,
+      "Paula B.",
+      "Looks tidy in the room."
+    ],
+    [
+      5,
+      "George L.",
+      "The lettering is clear."
+    ]
+  ],
+  "mailbox": [
+    [
+      5,
+      "Robert G.",
+      "Looks good from the road."
+    ],
+    [
+      5,
+      "Nina S.",
+      "A suitable size."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I have owned this for a week and nobody has mailed me a million dollars."
+    ],
+    [
+      3,
+      "Uma F.",
+      "Nice proportions."
+    ],
+    [
+      5,
+      "George L.",
+      "The door closes neatly."
+    ],
+    [
+      5,
+      "Yara A.",
+      "Looks good by the path."
+    ],
+    [
+      3,
+      "Hazel S.",
+      "Good finish."
+    ]
+  ],
+  "portrait-frame": [
+    [
+      5,
+      "Marcus G.",
+      "Looks lovely on the mantel."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I put a photograph of myself in it and I still look exactly the same age."
+    ],
+    [
+      4,
+      "Oscar D.",
+      "Nice clean edges."
+    ],
+    [
+      4,
+      "Ben N.",
+      "The finish suits the room."
+    ],
+    [
+      4,
+      "Daniel K.",
+      "Fits the photograph perfectly."
+    ],
+    [
+      5,
+      "Grace T.",
+      "The finish is lovely."
+    ],
+    [
+      5,
+      "Marcus N.",
+      "Good size."
+    ]
+  ],
+  "folding-chair": [
+    [
+      5,
+      "Tessa H.",
+      "Nice finish."
+    ],
+    [
+      4,
+      "Nora A.",
+      "Good seat height."
+    ],
+    [
+      2,
+      "Jimmy",
+      "I folded it and my living room did not become any larger."
+    ],
+    [
+      5,
+      "Margaret L.",
+      "Comfortable enough."
+    ],
+    [
+      5,
+      "Uma E.",
+      "Stores easily."
+    ],
+    [
+      5,
+      "George A.",
+      "Convenient for guests."
+    ],
+    [
+      5,
+      "David V.",
+      "Folds up neatly."
+    ]
+  ],
+  "toilet-paper": [
+    [
+      5,
+      "Alex P.",
+      "No complaints."
+    ],
+    [
+      4,
+      "Adrian J.",
+      "Good thickness."
+    ],
+    [
+      5,
+      "Simon W.",
+      "Fits the holder."
+    ],
+    [
+      5,
+      "Anna J.",
+      "Soft."
+    ],
+    [
+      3,
+      "Leah H.",
+      "Very soft."
+    ],
+    [
+      5,
+      "Graham H.",
+      "Neatly packaged."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I used it to wrap a birthday present and everyone was incredibly rude about it."
+    ],
+    [
+      5,
+      "Nathan G.",
+      "Nice texture."
+    ]
+  ],
+  "signal": [
+    [
+      5,
+      "Xavier C.",
+      "Nice housing."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I turned it on and the moon did not move out of the way."
+    ],
+    [
+      5,
+      "Ben K.",
+      "Looks striking at night."
+    ],
+    [
+      4,
+      "Oscar D.",
+      "The lettering is clear."
+    ],
+    [
+      5,
+      "Leah V.",
+      "Good presentation."
+    ],
+    [
+      4,
+      "Rebecca W.",
+      "Very pleased with the appearance."
+    ],
+    [
+      5,
+      "James M.",
+      "Looks impressive at night."
+    ]
+  ],
+  "balloons": [
+    [
+      5,
+      "Kevin P.",
+      "Great presentation."
+    ],
+    [
+      5,
+      "Alice W.",
+      "Nice shape."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I tied them to my mortgage statement and the debt did not float away."
+    ],
+    [
+      5,
+      "Michael D.",
+      "Looked good at the party."
+    ],
+    [
+      4,
+      "Daniel N.",
+      "Looked good together."
+    ],
+    [
+      4,
+      "Rosa W.",
+      "The colors are lovely."
+    ],
+    [
+      4,
+      "Freya F.",
+      "Perfect for the occasion."
+    ],
+    [
+      5,
+      "Elizabeth R.",
+      "Lovely color."
+    ]
+  ],
+  "extension-cord": [
+    [
+      5,
+      "Helen F.",
+      "Exactly as pictured."
+    ],
+    [
+      5,
+      "Stefan R.",
+      "Good length."
+    ],
+    [
+      2,
+      "Jimmy",
+      "I bought an extension cord and my vacation still ended on Sunday."
+    ],
+    [
+      5,
+      "Xavier G.",
+      "Nice compact coil."
+    ],
+    [
+      4,
+      "George N.",
+      "Easy to store."
+    ],
+    [
+      5,
+      "Thomas B.",
+      "The length was right."
+    ],
+    [
+      3,
+      "Paula T.",
+      "Neatly finished."
+    ]
+  ],
+  "mystery-box": [
+    [
+      4,
+      "Samir A.",
+      "I was surprised."
+    ],
+    [
+      5,
+      "Clara S.",
+      "The box feels substantial."
+    ],
+    [
+      5,
+      "Vincent G.",
+      "Enjoyed opening it."
+    ],
+    [
+      5,
+      "Simon B.",
+      "Nice presentation."
+    ],
+    [
+      4,
+      "Hannah W.",
+      "Beautiful packaging."
+    ],
+    [
+      5,
+      "Tara B.",
+      "Good condition."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I asked it who stole my lunch and it refused to solve the mystery."
+    ],
+    [
+      5,
+      "Nina S.",
+      "Nice packaging."
+    ]
+  ],
+  "airplane": [
+    [
+      5,
+      "Marcus H.",
+      "The seats look lovely."
+    ],
+    [
+      3,
+      "Ethan E.",
+      "Nice cabin layout."
+    ],
+    [
+      4,
+      "Ian A.",
+      "Good exterior finish."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I tried putting it in my microwave and it would not fit. Nobody warned me about this."
+    ],
+    [
+      5,
+      "Julia C.",
+      "Very pleased with the finish."
+    ],
+    [
+      4,
+      "Clara F.",
+      "Very spacious."
+    ],
+    [
+      5,
+      "Daniel K.",
+      "The interior is spacious."
+    ]
+  ],
+  "foam-finger": [
+    [
+      5,
+      "Hazel K.",
+      "Nice soft material."
+    ],
+    [
+      4,
+      "Yara W.",
+      "Fits comfortably."
+    ],
+    [
+      4,
+      "Fiona C.",
+      "Looks just like the photo."
+    ],
+    [
+      5,
+      "Peter H.",
+      "Nice and lightweight."
+    ],
+    [
+      5,
+      "Margaret L.",
+      "Fits my hand."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I pointed it at my bank account and the balance refused to go up."
+    ],
+    [
+      5,
+      "Hazel D.",
+      "Good color."
+    ],
+    [
+      3,
+      "Hazel R.",
+      "Light and easy to carry."
+    ]
+  ],
+  "waffle-iron": [
+    [
+      2,
+      "Jimmy",
+      "I ordered an iron and it has left squares all over my business shirt."
+    ],
+    [
+      4,
+      "Graham D.",
+      "Nice compact shape."
+    ],
+    [
+      4,
+      "Bella T.",
+      "Looks tidy on the counter."
+    ],
+    [
+      4,
+      "Olivia N.",
+      "Nice finish."
+    ],
+    [
+      5,
+      "Leah V.",
+      "Good finish."
+    ],
+    [
+      5,
+      "Alex P.",
+      "Looks great in the kitchen."
+    ],
+    [
+      4,
+      "Graham G.",
+      "The handle feels substantial."
+    ]
+  ],
+  "bowling-pin": [
+    [
+      5,
+      "Hazel E.",
+      "Stands nicely."
+    ],
+    [
+      5,
+      "Robert G.",
+      "Looks nice on the shelf."
+    ],
+    [
+      4,
+      "Evan J.",
+      "The lettering is crisp."
+    ],
+    [
+      5,
+      "Pinjamin",
+      "Good shape."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I entered my bowling pin at the bowling alley and they insisted I had to bowl as well."
+    ],
+    [
+      5,
+      "Ben N.",
+      "Good weight."
+    ],
+    [
+      3,
+      "Hazel M.",
+      "Looks great in the game room."
+    ],
+    [
+      5,
+      "Freya G.",
+      "Nice smooth finish."
+    ]
+  ],
+  "monumental-fountain": [
+    [
+      5,
+      "Grace T.",
+      "Lovely centerpiece."
+    ],
+    [
+      4,
+      "Ethan V.",
+      "Nice detailing."
+    ],
+    [
+      5,
+      "Freya B.",
+      "The proportions are lovely."
+    ],
+    [
+      5,
+      "Julia L.",
+      "Looks good from the terrace."
+    ],
+    [
+      5,
+      "Clara W.",
+      "Beautiful centerpiece."
+    ],
+    [
+      5,
+      "Michael D.",
+      "Fits the courtyard nicely."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I bought this for my bedside table and it has occupied the entire bedroom."
+    ]
+  ],
+  "excavator": [
+    [
+      4,
+      "David V.",
+      "Looks good on the property."
+    ],
+    [
+      5,
+      "Tara P.",
+      "The proportions are right."
+    ],
+    [
+      5,
+      "Helen F.",
+      "The color was exactly right."
+    ],
+    [
+      5,
+      "George G.",
+      "Good exterior finish."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I bought it to dig through my email inbox. It has not answered a single message."
+    ],
+    [
+      4,
+      "Tara D.",
+      "Nice cabin design."
+    ],
+    [
+      5,
+      "Daniel D.",
+      "Looks substantial."
+    ]
+  ],
+  "time-capsule": [
+    [
+      5,
+      "Future Susan",
+      "Nicely finished."
+    ],
+    [
+      4,
+      "Colin B.",
+      "Lovely presentation."
+    ],
+    [
+      2,
+      "Jimmy",
+      "I have been waiting since Tuesday and it is still not the year 2100."
+    ],
+    [
+      5,
+      "Anna J.",
+      "I will update my review later."
+    ],
+    [
+      5,
+      "Tara A.",
+      "Good finish."
+    ],
+    [
+      5,
+      "Hazel J.",
+      "Nice sturdy container."
+    ],
+    [
+      5,
+      "Hannah B.",
+      "The lid fits neatly."
+    ]
+  ],
+  "chainsaw": [
+    [
+      3,
+      "Hazel D.",
+      "Good exterior finish."
+    ],
+    [
+      5,
+      "Quinn E.",
+      "Looks as advertised."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I bought it to cut my expenses and my expenses have actually increased."
+    ],
+    [
+      3,
+      "Nathan D.",
+      "Neat design."
+    ],
+    [
+      5,
+      "James M.",
+      "The finish is good."
+    ],
+    [
+      4,
+      "Clara T.",
+      "Happy with the appearance."
+    ],
+    [
+      5,
+      "Julia C.",
+      "Looks as pictured."
+    ],
+    [
+      5,
+      "Leah V.",
+      "The lettering looks nice."
+    ]
+  ],
+  "door": [
+    [
+      5,
+      "Doris Door",
+      "Opens and closes."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I opened it and ended up in the same house. I was expecting somewhere in Italy."
+    ],
+    [
+      5,
+      "Rachel P.",
+      "Looks very neat."
+    ],
+    [
+      5,
+      "Oliver K.",
+      "Nice finish on the panels."
+    ],
+    [
+      5,
+      "Oliver L.",
+      "The color suits the hallway."
+    ],
+    [
+      5,
+      "Ethan H.",
+      "Happy with the appearance."
+    ],
+    [
+      5,
+      "Priya K.",
+      "Good proportions."
+    ],
+    [
+      4,
+      "Elizabeth R.",
+      "Replaced my previous door."
+    ]
+  ],
+  "wind-turbine": [
+    [
+      5,
+      "Stefan S.",
+      "Very elegant shape."
+    ],
+    [
+      5,
+      "Ian A.",
+      "Lovely finish."
+    ],
+    [
+      5,
+      "Thomas B.",
+      "A little taller than I expected."
+    ],
+    [
+      4,
+      "Nora E.",
+      "Looks good from the road."
+    ],
+    [
+      5,
+      "Isaac S.",
+      "Nice clean silhouette."
+    ],
+    [
+      5,
+      "Wendy Breeze",
+      "Looks nice from a distance."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I ordered this to cool my soup and now the entire neighborhood is looking at me."
+    ]
+  ],
+  "wedding-dress": [
+    [
+      5,
+      "Nina S.",
+      "Fit was lovely."
+    ],
+    [
+      5,
+      "Ian E.",
+      "The length was perfect."
+    ],
+    [
+      4,
+      "Victor L.",
+      "Lovely drape."
+    ],
+    [
+      3,
+      "Rachel S.",
+      "Beautiful neckline."
+    ],
+    [
+      5,
+      "Robert G.",
+      "Beautiful fabric."
+    ],
+    [
+      2,
+      "Jimmy",
+      "I bought the dress and my dentist still refuses to marry me."
+    ],
+    [
+      5,
+      "George W.",
+      "Nice embroidery."
+    ],
+    [
+      5,
+      "Liam P.",
+      "The fabric feels substantial."
+    ]
+  ],
+  "blimp": [
+    [
+      4,
+      "Daniel K.",
+      "The lettering looks good."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I took it to the drive-through and they claimed it was not a car."
+    ],
+    [
+      5,
+      "George G.",
+      "Lovely shape."
+    ],
+    [
+      5,
+      "Tessa D.",
+      "Looks good in the sky."
+    ],
+    [
+      5,
+      "Quinn R.",
+      "Nice lettering."
+    ],
+    [
+      5,
+      "Grace T.",
+      "Very easy to spot."
+    ],
+    [
+      4,
+      "Adrian D.",
+      "Very pleased with the design."
+    ],
+    [
+      5,
+      "Leah V.",
+      "The color is very clear."
+    ]
+  ],
+  "glasses": [
+    [
+      5,
+      "Uma A.",
+      "Comfortable on the nose."
+    ],
+    [
+      5,
+      "Hazel V.",
+      "Lightweight frames."
+    ],
+    [
+      4,
+      "Victor T.",
+      "Good fit."
+    ],
+    [
+      5,
+      "Clara R.",
+      "The color suits me."
+    ],
+    [
+      5,
+      "Margaret L.",
+      "Nice shape."
+    ],
+    [
+      5,
+      "Nora H.",
+      "Nice shape."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I put them on and could still not see what my manager was talking about."
+    ],
+    [
+      5,
+      "David V.",
+      "Comfortable fit."
+    ]
+  ],
+  "snow-globe": [
+    [
+      5,
+      "Alex P.",
+      "The details are very nice."
+    ],
+    [
+      4,
+      "Maya L.",
+      "Nice weight."
+    ],
+    [
+      5,
+      "Anna J.",
+      "Lovely on the mantel."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I shook this for twenty minutes and the weather outside did not change at all."
+    ],
+    [
+      4,
+      "Julia E.",
+      "Beautiful on the shelf."
+    ],
+    [
+      4,
+      "Simon J.",
+      "The little details are lovely."
+    ],
+    [
+      3,
+      "Nathan N.",
+      "Good clear glass."
+    ]
+  ],
+  "submarine": [
+    [
+      5,
+      "Victor T.",
+      "Pleased with the color."
+    ],
+    [
+      5,
+      "Captain Dry Land",
+      "The interior is quite quiet."
+    ],
+    [
+      3,
+      "Evan W.",
+      "The exterior looks lovely."
+    ],
+    [
+      2,
+      "Jimmy",
+      "I asked for a footlong and this will not even fit on my lunch tray."
+    ],
+    [
+      5,
+      "Vincent W.",
+      "Nice interior finish."
+    ],
+    [
+      3,
+      "Julia C.",
+      "Good layout."
+    ],
+    [
+      5,
+      "Ben C.",
+      "Very spacious inside."
+    ],
+    [
+      4,
+      "Rebecca W.",
+      "A little larger than expected."
+    ]
+  ],
+  "sneakers": [
+    [
+      5,
+      "Graham D.",
+      "Good for everyday wear."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I wore these to a meeting and still had to speak. What is the point of sneakers if I cannot sneak out?"
+    ],
+    [
+      5,
+      "Victor K.",
+      "The color is lovely."
+    ],
+    [
+      5,
+      "Nora R.",
+      "Nice stitching."
+    ],
+    [
+      5,
+      "Bella A.",
+      "Very comfortable fit."
+    ],
+    [
+      5,
+      "Michael D.",
+      "Comfortable for walking."
+    ],
+    [
+      5,
+      "Nora T.",
+      "Good cushioning."
+    ],
+    [
+      5,
+      "Elizabeth R.",
+      "True to size."
+    ]
+  ],
+  "typewriter": [
+    [
+      5,
+      "Helen F.",
+      "Looks great on my desk."
+    ],
+    [
+      3,
+      "Oliver B.",
+      "Looks good in the office."
+    ],
+    [
+      5,
+      "Stefan M.",
+      "Good weight."
+    ],
+    [
+      4,
+      "Leah H.",
+      "Lovely keyboard layout."
+    ],
+    [
+      5,
+      "Thomas B.",
+      "The keys feel nice."
+    ],
+    [
+      4,
+      "Paula W.",
+      "Nice finish on the keys."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I pressed the space bar repeatedly and remained on Earth."
+    ]
+  ],
+  "motherboard": [
+    [
+      5,
+      "Nora D.",
+      "Neatly arranged components."
+    ],
+    [
+      5,
+      "Leah H.",
+      "Looks as pictured."
+    ],
+    [
+      5,
+      "Graham R.",
+      "Nice clean layout."
+    ],
+    [
+      5,
+      "Nina S.",
+      "Looks exactly as pictured."
+    ],
+    [
+      5,
+      "Leah S.",
+      "Good presentation."
+    ],
+    [
+      4,
+      "Samir A.",
+      "Neatly packaged."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I bought this for Mother’s Day and my mother insists she is not a computer."
+    ],
+    [
+      5,
+      "Julia T.",
+      "Pleased with the finish."
+    ]
+  ],
+  "baseball-jersey": [
+    [
+      5,
+      "George P.",
+      "Nice breathable fabric."
+    ],
+    [
+      5,
+      "Simon W.",
+      "Lovely stitching."
+    ],
+    [
+      5,
+      "Liam J.",
+      "The print is crisp."
+    ],
+    [
+      5,
+      "Daniel K.",
+      "Good fit."
+    ],
+    [
+      5,
+      "Adrian F.",
+      "Good sleeve length."
+    ],
+    [
+      5,
+      "Julia C.",
+      "The stitching looks nice."
+    ],
+    [
+      5,
+      "Uma J.",
+      "Fits as expected."
+    ],
+    [
+      2,
+      "Jimmy",
+      "I wore it to a game and they would not let me manage the team."
+    ]
+  ],
+  "pirate-ship-anchor": [
+    [
+      1,
+      "Jimmy",
+      "I dropped it beside my television and it did not present the evening news."
+    ],
+    [
+      5,
+      "Paula T.",
+      "Looks good by the dock."
+    ],
+    [
+      3,
+      "Xavier G.",
+      "Nice substantial finish."
+    ],
+    [
+      5,
+      "Vincent L.",
+      "Good proportions."
+    ],
+    [
+      5,
+      "Vincent C.",
+      "Lovely shape."
+    ],
+    [
+      5,
+      "Peter H.",
+      "Nice finish."
+    ],
+    [
+      5,
+      "Barnacle Bill",
+      "Heavier than anticipated."
+    ],
+    [
+      5,
+      "George A.",
+      "Very pleased with the detailing."
+    ]
+  ],
+  "puzzle-set": [
+    [
+      4,
+      "Wendy K.",
+      "The print is clear."
+    ],
+    [
+      1,
+      "Jimmy",
+      "I opened the box and the picture was in pieces. Surely somebody could have finished it before shipping."
+    ],
+    [
+      3,
+      "Evan A.",
+      "Lovely finished picture."
+    ],
+    [
+      5,
+      "Ian P.",
+      "The pieces fit well."
+    ],
+    [
+      4,
+      "Olivia N.",
+      "The pieces fit nicely."
+    ],
+    [
+      5,
+      "Yara K.",
+      "Enjoyable afternoon activity."
+    ],
+    [
+      4,
+      "Yara L.",
+      "Nice thick pieces."
+    ],
+    [
+      5,
+      "Alex P.",
+      "Enjoyed putting it together."
+    ]
+  ],
+  "shadow": [
+    [
+      1,
+      "Jimmy",
+      "I turned off the lights and it disappeared. I want to speak to whoever is responsible."
+    ],
+    [
+      5,
+      "Ben B.",
+      "Looks good on the wall."
+    ],
+    [
+      5,
+      "Tara M.",
+      "Very pleased with the appearance."
+    ],
+    [
+      5,
+      "Nobody P.",
+      "Arrived as expected."
+    ],
+    [
+      5,
+      "Nora A.",
+      "Suits the room."
+    ],
+    [
+      5,
+      "Leah K.",
+      "Nice understated shape."
+    ],
+    [
+      5,
+      "Robert G.",
+      "Looks better in the afternoon."
+    ]
+  ],
+  "bounce-house": [
+    [
+      5,
+      "Michael D.",
+      "A good size for the garden."
+    ],
+    [
+      5,
+      "Grace T.",
+      "The children liked it."
+    ],
+    [
+      4,
+      "Nora J.",
+      "Nice bright appearance."
+    ],
+    [
+      5,
+      "Fiona B.",
+      "Lovely shape."
+    ],
+    [
+      2,
+      "Jimmy",
+      "I listed this as my permanent address and the post office laughed at me."
+    ],
+    [
+      5,
+      "Bella D.",
+      "Good size."
+    ],
+    [
+      5,
+      "Yara S.",
+      "Looks great in the garden."
+    ],
+    [
+      4,
+      "Adrian J.",
+      "The children were pleased."
+    ]
+  ]
+};
 function renderReviews(p){
  const entries=editorialReviews[p.key]||[];
  const section=$('customer-reviews'); section.open=false; section.hidden=!entries.length;
  const list=$('review-list'); list.replaceChildren();
  if(!entries.length)return;
  const avg=entries.reduce((sum,r)=>sum+r[0],0)/entries.length;
- $('review-score').textContent=`${avg.toFixed(1)} / 5 · ${entries.length}`;
+ $('review-score').textContent=`${avg.toFixed(1)} / 5 · ${entries.length} reviews`;
  for(const [rating,name,copy] of entries){
   const item=make('article',undefined,'review-entry');
-  const stars=make('span','★'.repeat(rating)+'☆'.repeat(5),'review-stars'); stars.setAttribute('aria-label',`${rating} out of 5 stars`);
+  const stars=make('span','★'.repeat(rating)+'☆'.repeat(5-rating),'review-stars'); stars.setAttribute('aria-label',`${rating} out of 5 stars`);
   item.append(stars,make('p',copy),make('small',name)); list.append(item);
  }
 }
