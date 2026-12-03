@@ -123,4 +123,13 @@ function queueScrollUI(){if(!scrollFrame)scrollFrame=requestAnimationFrame(updat
 addEventListener('scroll',queueScrollUI,{passive:true});addEventListener('resize',queueScrollUI);addEventListener('load',queueScrollUI);if('ResizeObserver' in window)new ResizeObserver(queueScrollUI).observe(document.body);$('back-top').onclick=()=>window.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'});updateScrollUI();
 // No newsletter submission, storage, or network request.
 $('newsletter-form').addEventListener('submit',e=>{e.preventDefault();$('newsletter-email').value='';$('newsletter-status').textContent='YOUR INTEREST HAS BEEN ACKNOWLEDGED.';});
-const campaign=$('parachute-image');function showCampaign(){if(campaign.naturalWidth){campaign.hidden=false;campaign.parentElement.classList.add('has-image');}}campaign.addEventListener('load',showCampaign);showCampaign();
+const campaign=$('parachute-image');
+// Try exact spelling first, then the common typo and image extensions.
+const campaignPaths=['parachute','parachite'].flatMap(name=>['jpg','jpeg','png','JPG','JPEG','PNG','webp'].map(ext=>`images/chris-${name}.${ext}`));
+let campaignIndex=0;
+function showCampaign(){if(campaign.naturalWidth){campaign.parentElement.hidden=false;}}
+function nextCampaign(){campaign.parentElement.hidden=true;campaignIndex++;if(campaignIndex<campaignPaths.length)campaign.src=campaignPaths[campaignIndex];}
+campaign.addEventListener('load',showCampaign);
+campaign.addEventListener('error',nextCampaign);
+if(campaign.complete){if(campaign.naturalWidth)showCampaign();else nextCampaign();}
+
