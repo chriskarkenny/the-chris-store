@@ -11,6 +11,7 @@
 </head>
 
 <body>
+<div id="brand-loader" class="brand-loader" aria-hidden="true"><strong>CHRIS</strong><span>CONSULTING CHRIS...</span><i></i></div>
 
 
 <!-- ========================================
@@ -30,6 +31,7 @@
     </div>
 
     <div class="header-right">
+        <button class="icon-button search-toggle" id="search-button" aria-label="Search products"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
 
         <button class="icon-button heart" id="heart" aria-label="Wishlist">
             ♡
@@ -50,7 +52,7 @@
      HERO
 ========================================= -->
 
-<section class="hero">
+<section class="hero" id="hero">
 
     <p class="hero-statement">
         THE STORE YOU WISH YOU FOUND SOONER.
@@ -74,6 +76,7 @@
     <button class="shop-button" id="shop-button">
         SHOP THE COLLECTION
     </button>
+    <button id="hero-scroll" class="hero-scroll" aria-label="Discover the collection"><span>DISCOVER THE COLLECTION</span><span aria-hidden="true">↓</span></button>
 
 </section>
 
@@ -1020,6 +1023,7 @@
      FOOTER
 ========================================= -->
 
+<section class="faq-section" id="faq"><p class="section-eyebrow">CLIENT SERVICES</p><h2>FREQUENTLY AVOIDED QUESTIONS.</h2><div class="faq-list"><details><summary>Why are your products so expensive?</summary><p>Our prices reflect the cultural significance of Chris rather than the cost of manufacturing.</p></details><details><summary>Is the airplane fully operational?</summary><p>The airplane is primarily intended as an expression of support.</p></details><details><summary>Can I purchase Chris himself?</summary><p>Chris is not currently part of the collection.</p></details><details><summary>Where are your products manufactured?</summary><p>Our manufacturing locations remain geographically confidential.</p></details><details><summary>Do you offer student discounts?</summary><p>We encourage students to pursue higher-paying careers.</p></details><details><summary>Can I return the shadow?</summary><p>Please ensure that the shadow is returned in its original absence.</p></details><details><summary>How can I speak directly to Chris?</summary><p>Chris has been made aware of your interest.</p></details></div></section>
 <footer>
 
     <div class="footer-logo">
@@ -1167,6 +1171,9 @@
             </button>
 
 
+            <p id="style-number" class="style-number"></p>
+            <div id="product-specs" class="product-specs"></div>
+            <section class="recommendations" aria-labelledby="recommend-title"><h3 id="recommend-title">YOU MAY ALSO REQUIRE CHRIS.</h3><div id="recommend-list" class="recommend-list"></div></section>
             <div class="product-notes">
 
                 <p>
@@ -1230,6 +1237,8 @@
         <div class="bag-summary"><div class="bag-total"><span>SUBTOTAL</span><strong id="bag-subtotal">$0.00</strong></div><p id="shipping-note"></p><button id="checkout" class="add-to-bag">PROCEED TO CHECKOUT</button></div>
     </aside>
 </div>
+<div class="store-drawer" id="search-drawer" role="dialog" aria-modal="true" aria-labelledby="search-title" inert>
+<button class="drawer-backdrop" aria-label="Close search" data-close></button><aside class="drawer-panel drawer-right"><div class="drawer-heading"><h2 id="search-title">DISCOVER CHRIS</h2><button data-close aria-label="Close search">×</button></div><label class="drawer-eyebrow" for="search-query">SEARCH THE COLLECTION</label><input type="search" id="search-query" placeholder="What are you looking for?" autocomplete="off"><p id="search-count" class="drawer-eyebrow" aria-live="polite"></p><div id="search-results"></div></aside></div>
 <script src="script.js"></script>
 
 </body>
