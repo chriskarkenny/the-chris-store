@@ -57,7 +57,7 @@ $('client-services').onclick=()=>{closeOverlay();scrollToSection($('faq'));};
 applyFilters();
 const sizeButtons=[...document.querySelectorAll('.size-button')];
 function sizesFor(p){return p.type==='onesize'?['ONE SIZE']:p.key==='sneakers'?['US 7','US 8','US 9','US 10']:['S','M','L','XL'];}
-function openProduct(p){current=p;quantity=1;selected=p.type==='onesize'?'ONE SIZE':'';$('modal-product-name').textContent=p.name;$('modal-product-price').textContent=p.price;imageFormats.delete($('modal-product-image'));$('modal-product-image').src=p.image;$('modal-product-image').alt=p.name;$('modal-product-description').textContent=p.description;$('quantity').textContent='1';$('size-section').style.display=p.type==='onesize'?'none':'block';sizeButtons.forEach((b,i)=>{b.textContent=sizesFor(p)[i]||'';b.classList.remove('selected');b.setAttribute('aria-pressed','false');});$('product-modal').querySelector('.modal-panel').scrollTop=0;renderProductExtras(p);syncWishlist();openOverlay($('product-modal'));}
+function openProduct(p){current=p;quantity=1;selected=p.type==='onesize'?'ONE SIZE':'';$('modal-product-name').textContent=p.name;$('modal-product-price').textContent=p.price;imageFormats.delete($('modal-product-image'));$('modal-product-image').src=p.image;$('modal-product-image').alt=p.name;$('modal-product-description').textContent=p.description;$('quantity').textContent='1';$('size-section').style.display=p.type==='onesize'?'none':'block';sizeButtons.forEach((b,i)=>{b.textContent=sizesFor(p)[i]||'';b.classList.remove('selected');b.setAttribute('aria-pressed','false');});$('product-modal').querySelector('.modal-panel').scrollTop=0;renderProductExtras(p);renderReviews(p);syncWishlist();openOverlay($('product-modal'));}
 for(const p of catalog){p.el.onclick=()=>openProduct(p);p.el.onkeydown=e=>{if(e.target===p.el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openProduct(p);}};}
 sizeButtons.forEach(b=>b.onclick=()=>{selected=b.textContent;sizeButtons.forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b));});});
 $('quantity-minus').onclick=()=>{$('quantity').textContent=quantity=Math.max(1,quantity-1);};
@@ -91,22 +91,7 @@ $('hero-scroll')?.addEventListener('click',()=>scrollToSection($('shop')));
 // A non-blocking opening transition; never wait for images or a network request.
 const loader=$('brand-loader');let firstVisit=true;try{firstVisit=!sessionStorage.getItem('chris-intro-v4');sessionStorage.setItem('chris-intro-v4','1');}catch{}
 if(firstVisit&&!reduced.matches){loader.classList.add('loader-play');document.querySelector('.hero').classList.add('hero-intro');setTimeout(()=>loader.remove(),650);}else{loader.remove();if(!reduced.matches)document.querySelector('.hero').classList.add('hero-intro','hero-no-delay');}
-const hero=$('hero');
-const portrait=hero.querySelector('.hero-photo');
-let frame=0;
-function updateParallax(){
-    frame=0;
-    const scroll=Math.max(0,window.scrollY);
-    const limit=Math.min(innerWidth<=750?44:54,portrait.clientHeight*.18);
-    const distance=reduced.matches?0:Math.min(limit,scroll*.18);
-    hero.style.setProperty('--portrait-offset',`${distance}px`);
-}
-function queueParallax(){if(!frame)frame=requestAnimationFrame(updateParallax);}
-window.addEventListener('scroll',queueParallax,{passive:true});
-window.addEventListener('resize',queueParallax);
-window.addEventListener('pageshow',queueParallax);
-reduced.addEventListener('change',queueParallax);
-updateParallax();
+
 
 // Wishlist: local only, independent of bag quantities.
 let wishlist=new Set();
@@ -133,3 +118,33 @@ campaign.addEventListener('load',showCampaign);
 campaign.addEventListener('error',nextCampaign);
 if(campaign.complete){if(campaign.naturalWidth)showCampaign();else nextCampaign();}
 
+
+
+// Editorial review content for the parody catalog.
+const editorialReviews = {"tee": [[5, "James M.", "Fits as expected."], [4, "Rebecca W.", "The print is very clear."]], "hoodie": [[5, "Elizabeth R.", "Comfortable and warm."], [5, "Michael D.", "Good weight to the fabric."]], "cap": [[5, "Thomas B.", "Fits well."], [5, "Helen F.", "Exactly the color I wanted."]], "sweats": [[5, "Nina S.", "Very comfortable."], [4, "Samir A.", "Length was about right."]], "tote": [[5, "Daniel K.", "Holds quite a lot."], [5, "Julia C.", "The handles feel substantial."]], "mug": [[5, "Margaret L.", "A good size."], [5, "Peter H.", "I use it in the morning."]], "candle": [[5, "Alex P.", "Pleasant scent."], [4, "Olivia N.", "Looks nice on the table."]], "shower-curtain": [[5, "Rebecca W.", "Fits my shower."], [5, "Robert G.", "Looks like the photograph."]], "floor-mat": [[5, "Michael D.", "Stays where I put it."], [5, "Grace T.", "Good size for the entrance."]], "fly-swatter": [[5, "Helen F.", "As described."], [4, "David V.", "Easy to store."]], "pillow": [[5, "Samir A.", "Quite comfortable."], [5, "Anna J.", "The fabric feels nice."]], "guitar": [[5, "Julia C.", "Lovely finish."], [5, "James M.", "Looks very nice in the room."]], "umbrella": [[5, "Peter H.", "Good coverage."], [4, "Elizabeth R.", "Easy to carry."]], "fire-extinguisher": [[5, "Olivia N.", "The color is nice."], [5, "Thomas B.", "Looks as pictured."]], "mailbox": [[5, "Robert G.", "Looks good from the road."], [5, "Nina S.", "A suitable size."]], "portrait-frame": [[5, "Grace T.", "The finish is lovely."], [4, "Daniel K.", "Fits the photograph perfectly."]], "folding-chair": [[5, "David V.", "Folds up neatly."], [5, "Margaret L.", "Comfortable enough."]], "toilet-paper": [[5, "Anna J.", "Soft."], [5, "Alex P.", "No complaints."]], "signal": [[5, "James M.", "Looks impressive at night."], [4, "Rebecca W.", "Very pleased with the appearance."]], "balloons": [[5, "Elizabeth R.", "Lovely color."], [5, "Michael D.", "Looked good at the party."]], "extension-cord": [[5, "Thomas B.", "The length was right."], [5, "Helen F.", "Exactly as pictured."]], "mystery-box": [[5, "Nina S.", "Nice packaging."], [4, "Samir A.", "I was surprised."]], "airplane": [[5, "Daniel K.", "The interior is spacious."], [5, "Julia C.", "Very pleased with the finish."]], "foam-finger": [[5, "Margaret L.", "Fits my hand."], [5, "Peter H.", "Nice and lightweight."]], "waffle-iron": [[5, "Alex P.", "Looks great in the kitchen."], [4, "Olivia N.", "Nice finish."]], "bowling-pin": [[5, "Pinjamin", "Good shape."], [5, "Robert G.", "Looks nice on the shelf."]], "monumental-fountain": [[5, "Michael D.", "Fits the courtyard nicely."], [5, "Grace T.", "Lovely centerpiece."]], "excavator": [[5, "Helen F.", "The color was exactly right."], [4, "David V.", "Looks good on the property."]], "time-capsule": [[5, "Future Susan", "Nicely finished."], [5, "Anna J.", "I will update my review later."]], "chainsaw": [[5, "Julia C.", "Looks as pictured."], [5, "James M.", "The finish is good."]], "door": [[5, "Doris Door", "Opens and closes."], [4, "Elizabeth R.", "Replaced my previous door."]], "wind-turbine": [[5, "Wendy Breeze", "Looks nice from a distance."], [5, "Thomas B.", "A little taller than I expected."]], "wedding-dress": [[5, "Robert G.", "Beautiful fabric."], [5, "Nina S.", "Fit was lovely."]], "blimp": [[5, "Grace T.", "Very easy to spot."], [4, "Daniel K.", "The lettering looks good."]], "glasses": [[5, "David V.", "Comfortable fit."], [5, "Margaret L.", "Nice shape."]], "snow-globe": [[5, "Anna J.", "Lovely on the mantel."], [5, "Alex P.", "The details are very nice."]], "submarine": [[5, "Captain Dry Land", "The interior is quite quiet."], [4, "Rebecca W.", "A little larger than expected."]], "sneakers": [[5, "Elizabeth R.", "True to size."], [5, "Michael D.", "Comfortable for walking."]], "typewriter": [[5, "Thomas B.", "The keys feel nice."], [5, "Helen F.", "Looks great on my desk."]], "motherboard": [[5, "Nina S.", "Looks exactly as pictured."], [4, "Samir A.", "Neatly packaged."]], "baseball-jersey": [[5, "Daniel K.", "Good fit."], [5, "Julia C.", "The stitching looks nice."]], "pirate-ship-anchor": [[5, "Barnacle Bill", "Heavier than anticipated."], [5, "Peter H.", "Nice finish."]], "puzzle-set": [[5, "Alex P.", "Enjoyed putting it together."], [4, "Olivia N.", "The pieces fit nicely."]], "shadow": [[5, "Nobody P.", "Arrived as expected."], [5, "Robert G.", "Looks better in the afternoon."]], "bounce-house": [[5, "Michael D.", "A good size for the garden."], [5, "Grace T.", "The children liked it."]]};
+function renderReviews(p){
+ const entries=editorialReviews[p.key]||[];
+ const section=$('customer-reviews'); section.open=false; section.hidden=!entries.length;
+ const list=$('review-list'); list.replaceChildren();
+ if(!entries.length)return;
+ const avg=entries.reduce((sum,r)=>sum+r[0],0)/entries.length;
+ $('review-score').textContent=`${avg.toFixed(1)} / 5 · ${entries.length}`;
+ for(const [rating,name,copy] of entries){
+  const item=make('article',undefined,'review-entry');
+  const stars=make('span','★'.repeat(rating)+'☆'.repeat(5),'review-stars'); stars.setAttribute('aria-label',`${rating} out of 5 stars`);
+  item.append(stars,make('p',copy),make('small',name)); list.append(item);
+ }
+}
+// Fixed UTC anchor: shared repeating 30-day release cycle, no storage required.
+const releaseAnchor=Date.UTC(2026,11,3,0,0,0);
+const releaseCycle=30*24*60*60*1000;
+function updateReleaseCountdown(){
+ const phase=((Date.now()-releaseAnchor)%releaseCycle+releaseCycle)%releaseCycle;
+ let remaining=Math.ceil((releaseCycle-phase)/1000);
+ for(const [unit,seconds] of [['days',86400],['hours',3600],['minutes',60],['seconds',1]]){
+  const value=Math.floor(remaining/seconds);remaining%=seconds;
+  $('release-'+unit).textContent=String(value).padStart(2,'0');
+ }
+}
+updateReleaseCountdown();setInterval(updateReleaseCountdown,1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateReleaseCountdown();});
